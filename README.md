@@ -16,7 +16,7 @@ You'll be greeted with a render of a round base.<br>
 <img width="1918" height="702" alt="Screenshot1" src="https://github.com/user-attachments/assets/450beefb-9482-473f-8708-d4a7a1ae1471" />
 
 In the left-hand side window, you'll see the code of this script.<br>
-At the top, there are severable customizable variables for you to set.<br>
+At the top, there are several customizable variables for you to set.<br>
 Each variable is accompanied by a comment in green, explaining what it does.<br>
 
 ### Choosing a shape
