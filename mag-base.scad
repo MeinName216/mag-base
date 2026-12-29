@@ -3,7 +3,7 @@ include <BOSL2/std.scad>
 //Which shape is your base supposed to have (circle/oval/rectangle)?
 b_shape = "circle";
 //What is the intended circular base diameter in mm?
-b_c_diameter = 50;
+b_c_diameter = 40;
 //What length is your oval base in mm?
 b_o_length = 170;
 //What width is your oval base in mm?
@@ -43,19 +43,17 @@ module base(
     $fn = 256;
     
     difference(){
-        union(){
-            if (b_shape == "circle"){
-                cylinder(h = b_height, d1 = b_c_diameter, d2 = b_c_diameter-2);
-            } else if (b_shape == "oval"){
-                resize([b_o_length, b_o_width, 0])
-                cylinder(h = b_height, d1 = b_o_length * 0.66, d2 = (b_o_length * 0.66)-2);
-            } else if (b_shape == "rectangle"){
-                prismoid(size1=[b_r_length, b_r_width], size2=[b_r_length-2, b_r_width-2], h=b_height);
-            }
+        if (b_shape == "circle"){
+            cylinder(h = b_height, d1 = b_c_diameter, d2 = b_c_diameter-2);
+        } else if (b_shape == "oval"){
+            resize([b_o_length, b_o_width, 0])
+            cylinder(h = b_height, d1 = b_o_length * 0.66, d2 = (b_o_length * 0.66)-2);
+        } else if (b_shape == "rectangle"){
+            prismoid(size1=[b_r_length, b_r_width], size2=[b_r_length-2, b_r_width-2], h=b_height);
         }
     
         if (mag == 1){
-            translate([0, 0, -(tolerance/2)])
+            translate([0, 0, -tolerance])
             cylinder(h = mag_height_t, d = mag_diameter_t);
         } else if (mag > 1){
             if (b_shape == "circle"){
